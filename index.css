@@ -1,0 +1,112 @@
+import React from 'react';
+import { 
+  Sparkles, Smartphone, Zap, BadgeDollarSign, 
+  Cpu, HeartHandshake, CheckCircle2, ShieldCheck, Flame
+} from 'lucide-react';
+
+export const WhyChooseUsSection: React.FC = () => {
+  const reasons = [
+    {
+      title: 'Professional UI',
+      icon: Sparkles,
+      gradient: 'from-blue-500 to-indigo-600',
+      description: 'Apple-inspired luxury minimalism, clean typography, smooth glassmorphism and pixel-precise layout balance.'
+    },
+    {
+      title: 'Fast Delivery',
+      icon: Zap,
+      gradient: 'from-amber-500 to-orange-600',
+      description: 'Sprint-based agile delivery led by Neha. Your live website goes from concept to deployment in 5 to 10 days.'
+    },
+    {
+      title: 'Affordable Pricing',
+      icon: BadgeDollarSign,
+      gradient: 'from-emerald-500 to-teal-600',
+      description: 'World-class agency quality without corporate agency markups. Transparent packages with zero hidden fees.'
+    },
+    {
+      title: 'Premium Design',
+      icon: Flame,
+      gradient: 'from-pink-500 to-rose-600',
+      description: 'Custom art direction, rich visual storytelling, and bespoke branding that turns casual visitors into high-ticket buyers.'
+    },
+    {
+      title: 'SEO Ready',
+      icon: ShieldCheck,
+      gradient: 'from-indigo-500 to-purple-600',
+      description: 'Built-in schema markup, meta optimization, Google Maps local SEO dominance in Lucknow and global search readiness.'
+    },
+    {
+      title: 'Mobile Friendly',
+      icon: Smartphone,
+      gradient: 'from-cyan-500 to-blue-600',
+      description: 'Flawless responsive performance across iPhone, Android, iPads, 4K monitors, and foldable displays.'
+    },
+    {
+      title: 'Modern Technology',
+      icon: Cpu,
+      gradient: 'from-purple-500 to-violet-600',
+      description: 'Engineered with React 19, Tailwind CSS, WebGL 3D shaders, and OpenAI models for lightning speed and security.'
+    },
+    {
+      title: 'Dedicated Support',
+      icon: HeartHandshake,
+      gradient: 'from-rose-500 to-pink-600',
+      description: 'Direct phone and WhatsApp access with Raja Singh Chauhan and Neha. Ongoing care, backups, and proactive updates.'
+    }
+  ];
+
+  return (
+    <section id="why-us" className="py-24 relative overflow-hidden">
+      
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        
+        {/* Section Header */}
+        <div className="text-center max-w-3xl mx-auto">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-semibold uppercase tracking-wider mb-4">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>The PixelCraft Advantage</span>
+          </div>
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-white font-heading tracking-tight">
+            Why Local & Global Businesses Choose Us
+          </h2>
+          <p className="mt-4 text-slate-400 text-base">
+            We don’t just write code — we engineer high-converting digital assets that outperform everything else in your industry.
+          </p>
+        </div>
+
+        {/* 8 Pillar Cards Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-16">
+          {reasons.map((item, idx) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={idx}
+                className="group p-6 rounded-3xl glass-panel border border-white/10 hover:border-indigo-500/40 transition-all duration-300 hover:-translate-y-1.5 shadow-xl flex flex-col justify-between"
+              >
+                <div>
+                  <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${item.gradient} p-3 text-white shadow-lg flex items-center justify-center group-hover:scale-110 transition-transform`}>
+                    <Icon className="w-6 h-6" />
+                  </div>
+
+                  <h3 className="text-lg font-bold text-white font-heading mt-5 group-hover:text-indigo-300 transition-colors">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-slate-400 mt-2 leading-relaxed">
+                    {item.description}
+                  </p>
+                </div>
+
+                <div className="mt-5 pt-3 border-t border-white/5 flex items-center gap-1.5 text-[11px] text-indigo-400 font-semibold">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                  <span>Guaranteed Standard</span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+      </div>
+    </section>
+  );
+};
